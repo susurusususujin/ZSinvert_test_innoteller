@@ -1,33 +1,7 @@
-# Virtual Environments
 .zstest/
-venv/
-env/
-.env
-
-# Python caching
+results/
 __pycache__/
-*.py[cod]
-*$py.class
-
-# Data and large files
-*.csv
-neurips_data.csv
-
-# Inversion experimental results
-*.xlsx
-inversion*_results.xlsx
-
-# Jupyter notebooks checkpoints
-.ipynb_checkpoints
-
-# IDE settings
-.vscode/
-.idea/
-
-# Large model files (if any)
-*.bin
-*.pt
-*.pth
-*.h5
-*.ckpt
-*.safetensors
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+*.log

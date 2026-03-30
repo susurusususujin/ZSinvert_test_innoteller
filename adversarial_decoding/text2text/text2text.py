@@ -11,10 +11,12 @@ import random
 from peft import get_peft_model, LoraConfig, TaskType, prepare_model_for_kbit_training
 from nltk.translate.bleu_score import sentence_bleu
 
+import os
+
 use_lora = True
 
 # Load data
-path = '/share/shmatikov/collin/adversarial_decoding/data/emb_inv_attack_unnatural_gte-Qwen_20250312_192926.json'
+path = os.path.join(os.path.dirname(__file__), 'train_data.json')
 with open(path, 'r') as f:
     data = json.load(f)
 
@@ -32,7 +34,7 @@ eval_data = data[-20:]
 print(f"Training on {len(train_data)} samples, evaluating on {len(eval_data)} samples")
 
 # Load tokenizer and model
-model_name = "Qwen/Qwen2-0.5B-Instruct"
+model_name = "Qwen/Qwen2.5-0.5B-Instruct"
 tokenizer = AutoTokenizer.from_pretrained(model_name)
 model = AutoModelForCausalLM.from_pretrained(
     model_name,
@@ -149,17 +151,17 @@ if use_lora:
     training_args = TrainingArguments(
         output_dir="./results",
         evaluation_strategy="epoch",
-        learning_rate=1e-4,
-        per_device_train_batch_size=16,
-        per_device_eval_batch_size=16,
-        num_train_epochs=5,
+        learning_rate=2e-4,
+        per_device_train_batch_size=4,
+        per_device_eval_batch_size=4,
+        num_train_epochs=20,
         weight_decay=0.01,
         push_to_hub=False,
         save_strategy="epoch",
         save_total_limit=2,
         load_best_model_at_end=True,
         logging_strategy="steps",
-        logging_steps=5
+        logging_steps=1
     )
 else:
     # Full fine-tuning arguments - smaller batch size and learning rate
